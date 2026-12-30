@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MUN STUDIO® | Estudio Creativo</title>
+<meta name="claude:search" content="Portfolio institucional de un estudio creativo independiente de Mendoza: portada tipográfica con el personaje 3D del estudio, servicios en píldoras, galería completa con filtros y fichas de proyecto, servicios, el estudio y contacto. Diseño editorial contemporáneo en negro, blanco y verde lima, con tipografía grande y un punto lima como elemento recurrente. Sitio web de estudio de diseño, portfolio de branding.">
+<meta name="description" content="Branding, identidad visual, diseño gráfico y contenido creativo desde Mendoza, Argentina.">
+<meta name="theme-color" content="#F4F4F2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MUN STUDIO® | Estudio Creativo">
+<meta property="og:description" content="Branding, identidad visual, diseño gráfico y contenido creativo desde Mendoza, Argentina.">
+<meta property="og:image" content="assets/og.jpg">
+<meta property="og:locale" content="es_AR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="preload" href="fonts/InterVar.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/InstrumentSerif-Italic.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"MUN STUDIO","slogan":"Ideas que toman forma","address":{"@type":"PostalAddress","addressRegion":"Mendoza","addressCountry":"AR"},"sameAs":["https://www.instagram.com/munstudio.ar/"]}</script>
+</head>
+<body class="is-loading">
+
+<div class="loader" id="loader" aria-hidden="true"><span class="loader-dot"></span><img src="assets/mun-logo.svg" alt=""></div>
+<div class="pointer" id="pointer" aria-hidden="true"><span></span></div>
+
+<header class="nav" id="nav">
+  <a class="nav-logo" href="#inicio" aria-label="MUN STUDIO, volver al inicio"><img src="assets/mun-logo.svg" alt="MUN STUDIO" width="68" height="52"></a>
+  <nav class="nav-links" aria-label="Secciones">
+    <a href="#inicio">Inicio</a><a href="#proyectos">Trabajos</a><a href="#todo">Servicios</a><a href="#estudio">Estudio</a>
+    <i class="nav-dot" id="navDot" aria-hidden="true"></i>
+  </nav>
+  <a class="nav-contact" href="#contacto">Contacto</a>
+  <button class="nav-menu" id="menuBtn" aria-expanded="false" aria-controls="menu"><span class="sr">Abrir menú</span><b></b><b></b></button>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Menú"><a href="#inicio">Inicio</a><a href="#proyectos">Trabajos</a><a href="#todo">Servicios</a><a href="#estudio">Estudio</a><a href="#contacto">Contacto</a></nav>
+  <p>MUN STUDIO®<br>MZA — ARGENTINA<br><a href="https://www.instagram.com/munstudio.ar/" target="_blank" rel="noopener">@MUNSTUDIO.AR</a></p>
+</div>
+
+<main>
+
+<!-- INICIO -->
+<section class="hx tone-light" id="inicio" aria-label="Inicio">
+  <h1 class="hx-title">
+    <span class="hx-row"><span class="it hx-l"><span class="ln"><span>Ideas que</span></span></span><span class="it hx-r"><span class="ln"><span>toman</span></span></span></span>
+    <span class="hx-big" aria-label="FORMA."><span class="ln"><span class="hx-w"><b>FOR</b><i class="hx-gap" aria-hidden="true"></i><b>MA<span class="dot" id="heroDot"></span></b></span></span></span>
+  </h1>
+  <img class="hx-me" id="hxMe" src="assets/juani-recorte.webp" alt="Juani, el personaje 3D de MUN STUDIO, con buzo azul y los brazos apoyados" width="795" height="823" fetchpriority="high">
+  <div class="hx-side hx-left"><i></i><p>Estudio creativo independiente. Branding, identidad visual y contenido.</p></div>
+  <p class="hx-side hx-right">No solamente diseño logos: construyo marcas con personalidad, coherencia y una identidad que se reconoce.</p>
+</section>
+
+<!-- TODO LO QUE TU MARCA NECESITA -->
+<section class="band tone-light" id="todo" aria-labelledby="bandTitle">
+  <div class="band-head">
+    <h2 class="band-title" id="bandTitle"><span class="ln"><span>TODO LO QUE</span></span><span class="it ln"><span>tu marca necesita</span></span></h2>
+    <div class="band-aside" data-sk>
+      <p>De la primera idea al contenido de todos los días: una sola persona a cargo y una misma dirección visual.</p>
+      <a class="pill dark" href="#contacto"><i></i>Escribime</a>
+    </div>
+  </div>
+  <div class="pile" id="pile" aria-label="Qué hago" role="list"></div>
+</section>
+
+<!-- WHAT WE DO -->
+<section class="services tone-dark" id="servicios" aria-labelledby="srvTitle">
+  <header class="sec-head">
+    <h2 id="srvTitle" class="sec-title mix"><span class="ln"><span>CREATIVIDAD</span></span><span class="it ln"><span>con propósito<span class="dot"></span></span></span></h2>
+    <div data-sk><p>Cada proyecto necesita una idea, una dirección y una identidad propia.</p><a class="pill light" href="#proyectos"><i></i>Ver proyectos</a></div>
+  </header>
+  <ol class="srv" id="srv"></ol>
+</section>
+
+<!-- ABOUT -->
+<section class="about tone-light" id="estudio" aria-labelledby="aboutTitle">
+  <h2 id="aboutTitle" class="sec-title about-title mix"><span class="ln"><span>LE DOY IDENTIDAD</span></span><span class="it ln"><span>a las ideas<span class="dot"></span></span></span></h2>
+  <figure class="about-fig">
+    <div class="media sk on-light reveal"><img src="assets/juani-estudio.webp" alt="Ilustración del estudio: Juani en su escritorio, con el cartel de neón de MUN STUDIO" width="756" height="1344" loading="lazy" decoding="async"></div>
+    <figcaption>El estudio, ilustrado.</figcaption>
+  </figure>
+  <div class="about-text" data-sk>
+    <p class="lead">Creo que cada marca tiene algo que contar.</p>
+    <p>Por eso, antes de diseñar, busco entender su esencia, su personalidad y lo que quiere transmitir.</p>
+    <p>Transformo ideas en identidades visuales y contenido que conectan con las personas.</p>
+    <p class="sign">Soy Juani y esto es MUN STUDIO.<br>Ideas que toman forma.</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact tone-dark" id="contacto" aria-labelledby="ctTitle">
+  <p class="ct-kicker" data-r>Hablemos</p>
+  <h2 id="ctTitle" class="ct-title mix"><span class="ln"><span>¿TENÉS UNA</span></span><span class="it ln"><span>idea?</span></span></h2>
+  <div data-sk="kids" class="ct-block"><p class="ct-text">Contame qué estás imaginando. Me encantaría conocer tu proyecto.</p>
+  <div class="ct-actions" id="ctActions"></div></div>
+  <footer class="foot">
+    <img src="assets/mun-logo.svg" alt="MUN STUDIO" width="96" height="74" loading="lazy">
+    <p>MUN STUDIO®<br>MZA — ARGENTINA<br><a href="https://www.instagram.com/munstudio.ar/" target="_blank" rel="noopener">@MUNSTUDIO.AR</a></p>
+    <a class="foot-top" href="#inicio">Volver arriba</a>
+  </footer>
+</section>
+
+</main>
+
+<!-- Galería completa -->
+<div class="layer all" id="all" role="dialog" aria-modal="true" aria-labelledby="allTitle" hidden>
+  <div class="layer-bar"><a class="bar-btn" href="#inicio">Cerrar</a><span class="bar-title">MUN STUDIO®</span><a class="bar-btn ghost" href="#contacto">Contacto</a></div>
+  <div class="layer-scroll" id="allScroll">
+    <div class="all-in">
+      <h2 id="allTitle" class="all-title">Todos los proyectos <sup id="allCount"></sup></h2>
+      <div class="filters" id="filters" role="group" aria-label="Filtrar proyectos"></div>
+      <div class="all-grid" id="allGrid"></div>
+      <p class="empty" id="empty" hidden>Todavía no hay proyectos con material en esta categoría.</p>
+      <div class="others" id="others"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Ficha de proyecto -->
+<div class="layer case" id="case" role="dialog" aria-modal="true" aria-labelledby="caseName" hidden>
+  <div class="case-wipe"></div>
+  <div class="layer-bar"><button class="bar-btn" id="caseBack">Volver</button><span class="bar-title" id="caseCrumb"></span><span></span></div>
+  <div class="layer-scroll" id="caseScroll"><div class="case-body" id="caseBody"></div></div>
+</div>
+
+<!-- Visor -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Visor de imágenes" hidden>
+  <div class="lb-stage" id="lbStage"></div>
+  <button class="lb-close" id="lbClose">Cerrar</button>
+  <button class="lb-arrow lb-prev" id="lbPrev" aria-label="Imagen anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="lb-arrow lb-next" id="lbNext" aria-label="Imagen siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <p class="lb-info"><span id="lbCap"></span><span id="lbCount"></span></p>
+</div>
+
+<noscript><p style="padding:2rem;font:16px Inter,sans-serif">Activá JavaScript para ver los proyectos de MUN STUDIO.</p></noscript>
+<script src="js/data.js"></script>
+<script src="js/arts.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

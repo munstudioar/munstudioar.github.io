@@ -301,6 +301,48 @@ function applyTheme(slug) {
   caseEl.dataset.vibe = t.vibe;
 }
 const skeleton = '<div class="c-skel" aria-busy="true" aria-label="Cargando proyecto"><span class="bone t"></span><span class="bone s"></span><span class="bone m"></span><span class="bone h"></span><span class="bone p" style="width:58%"></span><span class="bone p" style="width:44%"></span></div>';
+
+/* ---------- Manual de marca en forma de libro ---------- */
+const famOf = (css) => (String(css || '').match(/'([^']+)'/) || [])[1] || 'Inter';
+function lum(h) { const n = parseInt(String(h).replace('#', ''), 16); if (isNaN(n)) return 0; const c = [n >> 16 & 255, n >> 8 & 255, n & 255].map((v) => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; }
+function bookHTML(p) {
+  const t = THEMES[p.slug];
+  const pal = p.palette || [];
+  let fonts = (p.fonts || []).map(([n, role, g]) => [n, role, g || n]);
+  if (!fonts.length && t) {
+    const d = famOf(t.display), b = famOf(t.body);
+    fonts = [[d, 'Títulos', d]]; if (b !== d) fonts.push([b, 'Textos', b]);
+  }
+  if (!pal.length && !fonts.length) return '';
+  const strips = pal.map(([n, h]) => `<div class="mb-sw" style="background:${esc(h)};color:${lum(h) > .45 ? '#141414' : '#FFFFFF'}"><b>${esc(n)}</b><small>${esc(h)}</small></div>`).join('');
+  const types = fonts.slice(0, 3).map(([n, role, g]) => `<div class="mb-ty" style="--f:'${esc(g)}'"><span class="mb-aa">Aa</span><div><b>${esc(n)}</b><small>${esc(role)}</small><p>ABCDEFGHIJKLMNÑ abcdefghijklmnñ 0123456789</p></div></div>`).join('');
+  const logo = t ? logoHTML(p, 'mb-lg') : `<b class="mb-lg-name">${esc(p.name)}</b>`;
+  return `<section class="c-book" aria-label="Manual de marca de ${esc(p.name)}">
+    <div class="mb">
+      <div class="mb-page mb-l">
+        <p class="mb-kick">Manual de marca de</p>
+        <div class="mb-logo">${logo}</div>
+        <p class="mb-ed">${esc(p.name)}, edición ${esc(p.year)}</p>
+        <span class="mb-folio">01</span>
+      </div>
+      <div class="mb-page mb-r">
+        ${strips ? `<h3 class="mb-h">Colores</h3><div class="mb-pal">${strips}</div>${p.paletteNote ? `<p class="mb-note">${esc(p.paletteNote)}</p>` : ''}` : ''}
+        ${types ? `<h3 class="mb-h">Tipografías</h3><div class="mb-types">${types}</div>` : ''}
+        <span class="mb-folio">02</span>
+      </div>
+      <div class="mb-cover" aria-hidden="true"><div class="mb-front">${t ? logoHTML(p, 'mb-lg') : ''}<span>Manual de marca</span></div></div>
+    </div>
+  </section>`;
+}
+function bindBook(root) {
+  const b = root.querySelector('.mb'); if (!b) return;
+  fonts0(root);
+  const fit = () => { const r = b.querySelector('.mb-r'); b.style.setProperty('--rh', r.offsetHeight + 'px'); b.style.setProperty('--spine', b.querySelector('.mb-l').offsetHeight + 'px'); }; fit(); addEventListener('resize', fit);
+  if (reduce || !('IntersectionObserver' in window)) { b.classList.add('open'); return; }
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { b.classList.add('open'); io.disconnect(); } }), { root: caseScroll, threshold: .45 });
+  io.observe(b);
+}
+function fonts0(root) { root.querySelectorAll('.mb-ty').forEach((el) => { const f = getComputedStyle(el).getPropertyValue('--f').replace(/'/g, '').trim(); if (f && document.fonts && !document.fonts.check(`16px "${f}"`)) { const id = 'gf-' + f.replace(/\s+/g, '-'); if (!document.getElementById(id)) { const l = document.createElement('link'); l.id = id; l.rel = 'stylesheet'; l.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(f)}&display=swap`; document.head.append(l); } } }); }
 function caseHTML(p) {
   zl = [];
   const z = (m) => (m && m.t !== 'video' ? (zl.push(m), zl.length - 1) : null);
@@ -312,11 +354,12 @@ function caseHTML(p) {
   const end = `<div class="c-end">${p.close ? `<p class="c-close">${esc(p.close)}</p>` : ''}<p class="c-sign">MUN STUDIO®. Ideas que toman forma.</p>
 
     <div class="c-cta"><p>¿Tenés una idea? Démosle forma juntos.</p><a class="btn" href="#contacto">Escribime<i></i></a></div></div>`;
+  const ident = bookHTML(p);
   if (p.brief) {
     return `<div class="c-in">${head}
       <section class="c-row"><h2>Contexto</h2><div><p>${esc(p.challenge)}</p></div></section>
-      <section class="c-row"><h2>Concepto</h2><div><p>${esc(p.concept)}</p>${sw ? `<div class="swatches">${sw}</div>` : ''}${p.paletteText ? `<p class="note">${esc(p.paletteText)}</p>` : ''}
-      <p class="c-brief">Presentación breve. Estoy preparando el material visual de este proyecto.</p></div></section>${end}</div>`;
+      <section class="c-row"><h2>Concepto</h2><div><p>${esc(p.concept)}</p>
+      <p class="c-brief">Presentación breve. Estoy preparando el material visual de este proyecto.</p></div></section>${ident}${end}</div>`;
   }
   // las imágenes no se muestran en la ficha: se ven todas juntas en el visor
   const seen = new Set();
@@ -328,9 +371,6 @@ function caseHTML(p) {
       <article class="st"><span class="st-n">02</span><h2>La idea</h2><p>${esc(p.concept)}</p></article>
       <article class="st"><span class="st-n">03</span><h2>Lo que hice</h2>${p.result ? `<p>${esc(p.result)}</p>` : ""}<ul class="st-tags">${p.services.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></article>
     </section>`;
-  const ident = sw || fonts ? `<section class="c-ident2"><h2 class="c-lab">Identidad de la marca</h2>
-      ${sw ? `<div class="sw2">${(p.palette || []).map(([n, h]) => `<div><i style="background:${esc(h)}"></i><b>${esc(n)}</b><small>${esc(h)}</small></div>`).join('')}</div>${p.paletteNote ? `<p class="note">${esc(p.paletteNote)}</p>` : ''}` : ''}
-      ${fonts ? `<div class="fonts">${fonts}</div>` : ''}</section>` : '';
   return `<div class="c-in">${head}
     ${story}
     ${galBtn ? `<section class="c-photos"><div class="c-ph-head"><h2 class="c-lab">Las piezas <small>${zl.length}</small></h2><div class="c-arrows"><button type="button" class="c-arr" data-dir="-1" aria-label="Anteriores">←</button><button type="button" class="c-arr" data-dir="1" aria-label="Siguientes">→</button></div></div>${galBtn}</section>` : ''}
@@ -353,6 +393,7 @@ async function openCase(slug) {
   if (openSlug !== slug) return;
   caseBody.innerHTML = caseHTML(p);
   bindMedia(caseBody);
+  bindBook(caseBody);
   $('#caseBack').focus({ preventScroll: true });
   document.title = `${p.name} | MUN STUDIO®`;
 }

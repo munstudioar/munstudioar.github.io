@@ -218,7 +218,7 @@ window.MUN_DATA = {
    ],
    "desc": "Lomos y hamburguesas con actitud. Identidad, mascota y un sistema de redes listo para salir a la calle.",
    "challenge": "Una marca de lomos y hamburguesas necesitaba una identidad con carácter y un sistema de comunicación capaz de sostener publicaciones, historias, promos y menú sin perder coherencia.",
-   "concept": "Azul noche y rojo intenso, títulos condensados y una mascota con personalidad propia. Exploramos cuatro caminos de personaje antes de elegir el definitivo.",
+   "concept": "Azul noche y rojo intenso, títulos condensados y una mascota con personalidad propia. Exploré cuatro caminos de personaje antes de elegir el definitivo.",
    "palette": [
     [
      "Azul noche",

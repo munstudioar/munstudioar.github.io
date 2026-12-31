@@ -323,14 +323,18 @@ function caseHTML(p) {
   [p.hero || p.cover, ...(p.logos || []), ...(p.identity || []), ...(p.gallery || [])].forEach((m) => { if (m && m.t !== 'video' && !seen.has(m.src)) { seen.add(m.src); z(m); } });
   // las fotos se ven directamente en un mosaico; tocando una se abre el visor
   const galBtn = zl.length ? `<div class="c-mosaic">${zl.map((m, i) => media(m, { light: !!m.pad, zoom: i, fit: true, cls: 'mz', pointer: 'Ampliar' })).join('')}</div>` : '';
+  const story = `<section class="c-story" aria-label="El proyecto">
+      <article class="st"><span class="st-n">01</span><h2>El desafío</h2><p>${esc(p.challenge)}</p></article>
+      <article class="st"><span class="st-n">02</span><h2>La idea</h2><p>${esc(p.concept)}</p></article>
+      <article class="st"><span class="st-n">03</span><h2>Lo que hice</h2>${p.result ? `<p>${esc(p.result)}</p>` : ""}<ul class="st-tags">${p.services.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></article>
+    </section>`;
+  const ident = sw || fonts ? `<section class="c-ident2"><h2 class="c-lab">Identidad de la marca</h2>
+      ${sw ? `<div class="sw2">${(p.palette || []).map(([n, h]) => `<div><i style="background:${esc(h)}"></i><b>${esc(n)}</b><small>${esc(h)}</small></div>`).join('')}</div>${p.paletteNote ? `<p class="note">${esc(p.paletteNote)}</p>` : ''}` : ''}
+      ${fonts ? `<div class="fonts">${fonts}</div>` : ''}</section>` : '';
   return `<div class="c-in">${head}
-    ${galBtn}
-    <section class="c-row"><h2>Contexto</h2><div><p>${esc(p.challenge)}</p></div></section>
-    <section class="c-row"><h2>Identidad visual</h2><div><p>${esc(p.concept)}</p>
-      ${sw ? `<div class="swatches">${sw}</div>${p.paletteNote ? `<p class="note">${esc(p.paletteNote)}</p>` : ''}` : ''}
-      ${fonts ? `<div class="fonts">${fonts}</div>` : ''}
-    </div></section>
-    <section class="c-row"><h2>Aplicaciones</h2><div><p>${esc(p.result)}</p></div></section>
+    ${story}
+    ${galBtn ? `<section class="c-photos"><h2 class="c-lab">Las piezas</h2>${galBtn}</section>` : ''}
+    ${ident}
     ${end}</div>`;
 }
 async function openCase(slug) {

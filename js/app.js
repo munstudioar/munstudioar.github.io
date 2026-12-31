@@ -313,34 +313,60 @@ function bookHTML(p) {
     const d = famOf(t.display), b = famOf(t.body);
     fonts = [[d, 'Títulos', d]]; if (b !== d) fonts.push([b, 'Textos', b]);
   }
-  if (!pal.length && !fonts.length) return '';
+  const logo = t ? logoHTML(p, 'mb-lg') : `<b class="mb-lg-name">${esc(p.name)}</b>`;
   const strips = pal.map(([n, h]) => `<div class="mb-sw" style="background:${esc(h)};color:${lum(h) > .45 ? '#141414' : '#FFFFFF'}"><b>${esc(n)}</b><small>${esc(h)}</small></div>`).join('');
   const types = fonts.slice(0, 3).map(([n, role, g]) => `<div class="mb-ty" style="--f:'${esc(g)}'"><span class="mb-aa">Aa</span><div><b>${esc(n)}</b><small>${esc(role)}</small><p>ABCDEFGHIJKLMNÑ abcdefghijklmnñ 0123456789</p></div></div>`).join('');
-  const logo = t ? logoHTML(p, 'mb-lg') : `<b class="mb-lg-name">${esc(p.name)}</b>`;
+  const pg = (n, title, body, cls = '') => `<div class="mb-page ${cls}">${title ? `<h3 class="mb-h">${title}</h3>` : ''}${body}<span class="mb-folio">${String(n).padStart(2, '0')}</span></div>`;
+  const pages = [
+    pg(1, '', `<div class="mb-intro"><p class="mb-kick">Manual de marca de</p><div class="mb-logo">${logo}</div><p class="mb-ed">${esc(p.name)}, edición ${esc(p.year)}</p></div>`, 'mb-p-intro'),
+    pg(2, 'La historia', `<div class="mb-story"><h4>El desafío</h4><p>${esc(p.challenge)}</p><h4>La idea</h4><p>${esc(p.concept)}</p></div>`),
+    pg(3, 'Colores', strips ? `<div class="mb-pal">${strips}</div>${p.paletteNote ? `<p class="mb-note">${esc(p.paletteNote)}</p>` : ''}` : `<p class="mb-note">Paleta en desarrollo.</p>`),
+    pg(4, 'Tipografías', `<div class="mb-types">${types}</div>`),
+    pg(5, 'Lo que hice', `<div class="mb-story">${p.result ? `<p>${esc(p.result)}</p>` : ''}<ul class="mb-tags">${p.services.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`),
+    pg(6, '', `<div class="mb-intro mb-end"><div class="mb-logo sm">${logo}</div><p class="mb-kick">${esc(p.close || 'Una marca con identidad propia.')}</p><p class="mb-ed">Diseñado por MUN STUDIO®</p></div>`, 'mb-p-end'),
+  ];
   return `<section class="c-book" aria-label="Manual de marca de ${esc(p.name)}">
-    <div class="mb">
-      <div class="mb-page mb-l">
-        <p class="mb-kick">Manual de marca de</p>
-        <div class="mb-logo">${logo}</div>
-        <p class="mb-ed">${esc(p.name)}, edición ${esc(p.year)}</p>
-        <span class="mb-folio">01</span>
+    <div class="mb" data-spread="0">
+      <div class="mb-stage">${pages.map((h, k) => `<div class="mb-slot" data-k="${k}">${h}</div>`).join('')}</div>
+      <button type="button" class="mb-cover" aria-label="Abrir el manual de marca de ${esc(p.name)}">
+        <span class="mb-front"><span class="mb-spine"></span><span class="mb-cv-logo">${logo}</span><span class="mb-cv-t">Manual de marca</span><span class="mb-cv-n">${esc(p.name)}, ${esc(p.year)}</span></span>
+      </button>
+    </div>
+    <div class="mb-ctrl">
+      <button type="button" class="mb-btn mb-open">Ver manual de ${esc(p.name)}</button>
+      <div class="mb-nav" hidden>
+        <button type="button" class="mb-arr" data-d="-1" aria-label="Página anterior">←</button>
+        <span class="mb-count" aria-live="polite"></span>
+        <button type="button" class="mb-arr" data-d="1" aria-label="Página siguiente">→</button>
+        <button type="button" class="mb-btn mb-close">Cerrar</button>
       </div>
-      <div class="mb-page mb-r">
-        ${strips ? `<h3 class="mb-h">Colores</h3><div class="mb-pal">${strips}</div>${p.paletteNote ? `<p class="mb-note">${esc(p.paletteNote)}</p>` : ''}` : ''}
-        ${types ? `<h3 class="mb-h">Tipografías</h3><div class="mb-types">${types}</div>` : ''}
-        <span class="mb-folio">02</span>
-      </div>
-      <div class="mb-cover" aria-hidden="true"><div class="mb-front">${t ? logoHTML(p, 'mb-lg') : ''}<span>Manual de marca</span></div></div>
     </div>
   </section>`;
 }
 function bindBook(root) {
   const b = root.querySelector('.mb'); if (!b) return;
   fonts0(root);
-  const fit = () => { const r = b.querySelector('.mb-r'); b.style.setProperty('--rh', r.offsetHeight + 'px'); b.style.setProperty('--spine', b.querySelector('.mb-l').offsetHeight + 'px'); }; fit(); addEventListener('resize', fit);
-  if (reduce || !('IntersectionObserver' in window)) { b.classList.add('open'); return; }
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { b.classList.add('open'); io.disconnect(); } }), { root: caseScroll, threshold: .45 });
-  io.observe(b);
+  const sec = b.closest('.c-book'), slots = [...b.querySelectorAll('.mb-slot')], nav = sec.querySelector('.mb-nav'), openB = sec.querySelector('.mb-open'), cnt = sec.querySelector('.mb-count');
+  const mob = () => matchMedia('(max-width:820px)').matches;
+  let s = 0;
+  const per = () => (mob() ? 1 : 2), max = () => Math.ceil(slots.length / per()) - 1;
+  const paint = (dir = 0) => {
+    const n = per();
+    slots.forEach((el, k) => { const on = Math.floor(k / n) === s; el.classList.toggle('on', on); el.classList.toggle('left', on && n === 2 && k % 2 === 0); el.classList.toggle('right', on && n === 2 && k % 2 === 1); });
+    cnt.textContent = n === 2 ? `${s * 2 + 1}–${Math.min(s * 2 + 2, slots.length)} de ${slots.length}` : `${s + 1} de ${slots.length}`;
+    nav.querySelector('[data-d="-1"]').disabled = s === 0; nav.querySelector('[data-d="1"]').disabled = s === max();
+    if (dir && !reduce) { b.classList.remove('turn-n', 'turn-p'); void b.offsetWidth; b.classList.add(dir > 0 ? 'turn-n' : 'turn-p'); }
+  };
+  const open = () => { b.classList.add('open'); openB.hidden = true; nav.hidden = false; s = 0; paint(); };
+  const close = () => { b.classList.remove('open'); openB.hidden = false; nav.hidden = true; openB.focus({ preventScroll: true }); };
+  b.querySelector('.mb-cover').addEventListener('click', open);
+  openB.addEventListener('click', open);
+  sec.querySelector('.mb-close').addEventListener('click', close);
+  nav.querySelectorAll('.mb-arr').forEach((a) => a.addEventListener('click', () => { const d = +a.dataset.d; const ns = Math.max(0, Math.min(max(), s + d)); if (ns !== s) { s = ns; paint(d); } }));
+  let x0 = null; b.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  b.addEventListener('touchend', (e) => { if (x0 === null || !b.classList.contains('open')) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) nav.querySelector(`[data-d="${dx < 0 ? 1 : -1}"]`).click(); });
+  addEventListener('resize', () => { s = Math.min(s, max()); paint(); });
+  paint();
 }
 function fonts0(root) { root.querySelectorAll('.mb-ty').forEach((el) => { const f = getComputedStyle(el).getPropertyValue('--f').replace(/'/g, '').trim(); if (f && document.fonts && !document.fonts.check(`16px "${f}"`)) { const id = 'gf-' + f.replace(/\s+/g, '-'); if (!document.getElementById(id)) { const l = document.createElement('link'); l.id = id; l.rel = 'stylesheet'; l.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(f)}&display=swap`; document.head.append(l); } } }); }
 function caseHTML(p) {
@@ -372,7 +398,6 @@ function caseHTML(p) {
       <article class="st"><span class="st-n">03</span><h2>Lo que hice</h2>${p.result ? `<p>${esc(p.result)}</p>` : ""}<ul class="st-tags">${p.services.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></article>
     </section>`;
   return `<div class="c-in">${head}
-    ${story}
     ${galBtn ? `<section class="c-photos"><div class="c-ph-head"><h2 class="c-lab">Las piezas <small>${zl.length}</small></h2><div class="c-arrows"><button type="button" class="c-arr" data-dir="-1" aria-label="Anteriores">←</button><button type="button" class="c-arr" data-dir="1" aria-label="Siguientes">→</button></div></div>${galBtn}</section>` : ''}
     ${ident}
     ${end}</div>`;

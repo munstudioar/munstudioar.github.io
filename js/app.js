@@ -321,7 +321,8 @@ function caseHTML(p) {
   // las imágenes no se muestran en la ficha: se ven todas juntas en el visor
   const seen = new Set();
   [p.hero || p.cover, ...(p.logos || []), ...(p.identity || []), ...(p.gallery || [])].forEach((m) => { if (m && m.t !== 'video' && !seen.has(m.src)) { seen.add(m.src); z(m); } });
-  const galBtn = zl.length ? `<p class="c-galbtn"><button type="button" class="btn" id="openGal">Ver galería de fotos<i></i></button><small>${zl.length} ${zl.length === 1 ? 'imagen' : 'imágenes'}</small></p>` : '';
+  // las fotos se ven directamente en un mosaico; tocando una se abre el visor
+  const galBtn = zl.length ? `<div class="c-mosaic">${zl.map((m, i) => media(m, { light: !!m.pad, zoom: i, fit: true, cls: 'mz', pointer: 'Ampliar' })).join('')}</div>` : '';
   return `<div class="c-in">${head}
     ${galBtn}
     <section class="c-row"><h2>Contexto</h2><div><p>${esc(p.challenge)}</p></div></section>

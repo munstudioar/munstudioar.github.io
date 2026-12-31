@@ -608,3 +608,11 @@ html,body{overflow-x:clip}
 @media (max-width:700px){.all-grid .ac,.all-grid .ac:nth-child(n){grid-column:span 6}}
 .case[data-vibe] .c-head h1{font-size:clamp(44px,7.6vw,150px);overflow-wrap:normal;word-break:normal;hyphens:none}
 @media (max-width:560px){.case[data-vibe] .c-head h1{font-size:clamp(38px,12vw,64px)}}
+/* mosaico de fotos dentro de cada proyecto */
+.c-mosaic{columns:3 260px;column-gap:14px;margin:clamp(30px,4vw,56px) 0 0}
+.c-mosaic .mz{break-inside:avoid;margin:0 0 14px;border-radius:16px;overflow:hidden;cursor:zoom-in;background:var(--t-card,#1a1a1a)}
+.c-mosaic .mz img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease)}
+.c-mosaic .mz:hover img{transform:scale(1.035)}
+.c-mosaic .mz.pad{padding:8%}
+.c-mosaic .mz.pad img{object-fit:contain}
+@media (max-width:700px){.c-mosaic{columns:2;column-gap:10px}.c-mosaic .mz{margin-bottom:10px;border-radius:12px}}

@@ -333,7 +333,7 @@ function caseHTML(p) {
       ${fonts ? `<div class="fonts">${fonts}</div>` : ''}</section>` : '';
   return `<div class="c-in">${head}
     ${story}
-    ${galBtn ? `<section class="c-photos"><h2 class="c-lab">Las piezas</h2>${galBtn}</section>` : ''}
+    ${galBtn ? `<section class="c-photos"><div class="c-ph-head"><h2 class="c-lab">Las piezas <small>${zl.length}</small></h2><div class="c-arrows"><button type="button" class="c-arr" data-dir="-1" aria-label="Anteriores">←</button><button type="button" class="c-arr" data-dir="1" aria-label="Siguientes">→</button></div></div>${galBtn}</section>` : ''}
     ${ident}
     ${end}</div>`;
 }
@@ -358,7 +358,7 @@ async function openCase(slug) {
 }
 $('#caseBack').addEventListener('click', () => { location.hash = caseFrom; });
 
-caseBody.addEventListener('click', (e) => { if (e.target.closest('#openGal')) return openLB(0); const t = e.target.closest('[data-z]'); if (t) openLB(+t.dataset.z); });
+caseBody.addEventListener('click', (e) => { const ar = e.target.closest('.c-arr'); if (ar) { const r = caseBody.querySelector('.c-mosaic'); r.scrollBy({ left: +ar.dataset.dir * r.clientWidth * 0.8, behavior: reduce ? 'auto' : 'smooth' }); return; } if (e.target.closest('#openGal')) return openLB(0); const t = e.target.closest('[data-z]'); if (t) openLB(+t.dataset.z); });
 caseBody.addEventListener('keydown', (e) => { const t = e.target.closest('[data-z]'); if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openLB(+t.dataset.z); } });
 
 /* ---------- Visor ---------- */

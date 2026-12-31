@@ -930,10 +930,10 @@ window.MUN_DATA = {
    "fonts": [],
    "cover": {
     "t": "img",
-    "src": "assets/p/fade-post-01-nueva-era.webp",
+    "src": "assets/p/fade-post-07-manifiesto.webp",
     "w": 1080,
     "h": 1350,
-    "alt": "Publicación de Fade Gods: Una nueva era"
+    "alt": "Publicación: No es un corte, es una firma"
    },
    "logos": [
     {

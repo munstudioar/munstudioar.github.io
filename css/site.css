@@ -546,3 +546,65 @@ p{margin:0}
 @keyframes ledPulse{0%,100%{box-shadow:0 0 0 1px rgba(210,253,0,.35),0 0 18px rgba(210,253,0,.38),0 0 56px rgba(210,253,0,.18)}50%{box-shadow:0 0 0 1px rgba(210,253,0,.6),0 0 30px rgba(210,253,0,.6),0 0 90px rgba(210,253,0,.32)}}
 @media (prefers-reduced-motion:reduce){.led,.led::before{animation:none}}
 html,body{overflow-x:clip}
+
+/* =========================================================
+   Mundo de cada proyecto
+   ========================================================= */
+.case[data-vibe]{background:var(--t-bg);color:var(--t-fg);font-family:var(--t-body)}
+.case[data-vibe] .layer-bar{background:linear-gradient(var(--t-bg) 60%,transparent)}
+.case[data-vibe] .bar-title{color:var(--t-muted)}
+.case[data-vibe] .bar-btn{background:var(--t-acc);color:var(--t-onacc)}
+.case[data-vibe] .bar-btn::before,.case[data-vibe] .bar-btn i{background:var(--t-onacc)}
+.case[data-vibe] .case-wipe{background:var(--t-acc)}
+.case[data-vibe] .c-head h1{font-family:var(--t-disp);font-weight:var(--t-dw);text-transform:var(--t-tt);letter-spacing:var(--t-dls);color:var(--t-fg);line-height:.9}
+.case[data-vibe] .c-head .c-sub{color:var(--t-soft);font-family:var(--t-body)}
+.case[data-vibe] .c-meta{border-top-color:var(--t-line)}
+.case[data-vibe] .c-meta dt{color:var(--t-muted);font-family:var(--t-label);text-transform:var(--t-ll);font-size:var(--t-lsz);font-weight:400;letter-spacing:.02em}
+.case[data-vibe] .c-meta dd{color:var(--t-fg)}
+.case[data-vibe] .c-row h2{font-family:var(--t-label);text-transform:var(--t-ll);font-size:var(--t-lsz);font-weight:400;color:var(--t-fg)}
+.case[data-vibe] .c-row h2::before{background:var(--t-acc)}
+.case[data-vibe] .c-row p{color:var(--t-soft);font-family:var(--t-body)}
+.case[data-vibe] .c-row .note,.case[data-vibe] .sw small,.case[data-vibe] .c-galbtn small,.case[data-vibe] .font span{color:var(--t-muted)}
+.case[data-vibe] .sw i{box-shadow:inset 0 0 0 1px var(--t-line)}
+.case[data-vibe] .btn{background:var(--t-acc);color:var(--t-onacc)}
+.case[data-vibe] .btn i{background:var(--t-onacc)}
+.case[data-vibe] .btn:hover{filter:brightness(1.08)}
+.case[data-vibe] .c-end,.case[data-vibe] .c-cta{border-color:var(--t-line)}
+.case[data-vibe] .c-close{font-family:var(--t-disp);font-weight:var(--t-dw);text-transform:var(--t-tt);letter-spacing:var(--t-dls);color:var(--t-fg)}
+.case[data-vibe] .c-sign,.case[data-vibe] .c-cta p{color:var(--t-soft)}
+.case[data-vibe] .c-skel .bone{background:var(--t-card)}
+/* nombre con logo al lado */
+.c-name{grid-column:1/span 9;display:flex;align-items:center;gap:clamp(16px,2.4vw,36px);min-width:0}
+.c-name h1{min-width:0;overflow-wrap:anywhere}
+.case .c-head .c-name h1{grid-column:auto}
+.c-logo{flex:0 0 auto;width:clamp(76px,10vw,150px);aspect-ratio:1;border-radius:24%;background:var(--tile);display:grid;place-items:center;overflow:hidden;box-shadow:0 0 0 1px var(--t-line,rgba(255,255,255,.1)),0 18px 40px rgba(0,0,0,.25)}
+.c-logo img{width:84%;height:84%;object-fit:contain}
+.lg-text{font-family:var(--tdisp);font-weight:900;color:var(--tfg);text-transform:uppercase;line-height:.86;letter-spacing:-.03em;text-align:center;font-size:clamp(14px,1.9vw,28px)}
+.lg-text i{font-style:normal;color:var(--acc)}
+@media (max-width:900px){.c-name{grid-column:1/-1}}
+@media (max-width:560px){.c-name{flex-direction:column;align-items:flex-start}}
+/* vibras: fondos con textura propia de cada marca */
+.case[data-vibe] .layer-scroll{background-repeat:repeat}
+.case[data-vibe="horno"] .layer-scroll{background-image:radial-gradient(120% 60% at 85% 0%,color-mix(in srgb,var(--t-acc) 16%,transparent),transparent 60%),radial-gradient(90% 50% at 0% 100%,color-mix(in srgb,var(--t-acc) 10%,transparent),transparent 60%)}
+.case[data-vibe="franja"] .layer-scroll{background-image:linear-gradient(115deg,transparent 0 62%,color-mix(in srgb,var(--t-acc) 14%,transparent) 62% 70%,transparent 70%)}
+.case[data-vibe="lab"] .layer-scroll{background-image:linear-gradient(color-mix(in srgb,var(--t-acc) 7%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--t-acc) 7%,transparent) 1px,transparent 1px),radial-gradient(60% 40% at 80% 10%,color-mix(in srgb,var(--t-acc) 14%,transparent),transparent 70%);background-size:32px 32px,32px 32px,100% 100%}
+.case[data-vibe="calle"] .layer-scroll{background-image:repeating-linear-gradient(-45deg,transparent 0 22px,rgba(255,255,255,.018) 22px 24px),radial-gradient(70% 45% at 100% 0%,color-mix(in srgb,var(--t-acc) 18%,transparent),transparent 65%)}
+.case[data-vibe="neon"] .layer-scroll{background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 4px),radial-gradient(60% 40% at 50% 0%,color-mix(in srgb,var(--t-acc) 20%,transparent),transparent 70%)}
+.case[data-vibe="neon"] .c-head h1{text-shadow:0 0 30px color-mix(in srgb,var(--t-acc) 45%,transparent)}
+.case[data-vibe="concreto"] .layer-scroll{background-image:url(../assets/grano.png),radial-gradient(70% 45% at 0% 0%,rgba(255,255,255,.05),transparent 65%)}
+
+/* galería: solo el logo como vista previa */
+.ac{grid-column:span 3}
+.ac-logo{display:grid;place-items:center;aspect-ratio:1;border-radius:22px;background:var(--tile);overflow:hidden;transition:transform .6s var(--ease),box-shadow .6s var(--ease);box-shadow:0 0 0 1px rgba(10,10,10,.06)}
+.ac-logo img{width:72%;height:72%;object-fit:contain;transition:transform .8s var(--ease)}
+.ac-logo .lg-text{font-size:clamp(26px,3vw,46px)}
+.ac:hover .ac-logo{transform:translateY(-6px);box-shadow:0 24px 50px rgba(10,10,10,.18)}
+.ac:hover .ac-logo img{transform:scale(1.06)}
+.ac h3{font-size:clamp(20px,1.8vw,28px)}
+@media (max-width:1000px){.ac{grid-column:span 4}}
+@media (max-width:700px){.ac{grid-column:span 6}.all-grid{row-gap:34px}.ac h3{font-size:19px}.ac p{font-size:12.5px}}
+.all-grid .ac,.all-grid .ac:nth-child(n){grid-column:span 3;margin-top:0}
+@media (max-width:1000px){.all-grid .ac,.all-grid .ac:nth-child(n){grid-column:span 4}}
+@media (max-width:700px){.all-grid .ac,.all-grid .ac:nth-child(n){grid-column:span 6}}
+.case[data-vibe] .c-head h1{font-size:clamp(44px,7.6vw,150px);overflow-wrap:normal;word-break:normal;hyphens:none}
+@media (max-width:560px){.case[data-vibe] .c-head h1{font-size:clamp(38px,12vw,64px)}}

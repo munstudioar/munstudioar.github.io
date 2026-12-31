@@ -95,7 +95,7 @@ function renderAll() {
   const full = P.filter((p) => !p.brief), brief = P.filter((p) => p.brief);
   $('#allGrid').innerHTML = full.map((p) => `
     <a class="ac" href="#proyecto-${p.slug}" data-cats="${p.cats.join(' ')}" data-pointer="Ver proyecto">
-      ${media(p.cover, { light: true })}
+      ${THEMES[p.slug] ? logoHTML(p, 'ac-logo') : media(p.cover, { light: true })}
       <h3>${esc(p.name)}${p.status !== 'publicado' ? `<span class="tag">${STATUS[p.status]}</span>` : ''}</h3>
       <p>${esc(cats(p))}</p>
     </a>`).join('');
@@ -255,6 +255,51 @@ function loadFonts(p) {
     document.head.appendChild(l);
   });
 }
+
+/* ---------- Mundo de cada proyecto: colores, tipografías y logo propios ---------- */
+const THEMES = {
+  'brillina': { bg: '#F5F0E7', card: '#E9DFC9', fg: '#4A3426', soft: '#6B5444', muted: '#8A7560', accent: '#687236', onAccent: '#F5F0E7', line: 'rgba(91,59,39,.18)',
+    display: "'League Spartan',sans-serif", dw: 800, tt: 'none', ls: '-.03em', label: "'Grand Hotel',cursive", ll: 'none', lsz: '26px', body: "'Montserrat',sans-serif",
+    gf: ['League Spartan:wght@700;800', 'Grand Hotel', 'Montserrat:wght@400;600'], vibe: 'horno', tile: '#E9DFC9', logo: { src: 'assets/p/logo-brillina.webp' } },
+  'cyo-lomos': { bg: '#0D182A', card: '#13223A', fg: '#F5E6C8', soft: '#D9CDB4', muted: '#93A0B5', accent: '#FF2D55', onAccent: '#F5E6C8', line: 'rgba(245,230,200,.16)',
+    display: "'Bebas Neue',sans-serif", dw: 400, tt: 'uppercase', ls: '.01em', label: "'Bebas Neue',sans-serif", ll: 'uppercase', lsz: '22px', body: "'Montserrat',sans-serif",
+    gf: ['Bebas Neue', 'Montserrat:wght@400;600'], vibe: 'franja', tile: '#F5E6C8', logo: { src: 'assets/p/cyo-logos-logo-rojo.webp' } },
+  'frankies-factory': { bg: '#0A0B07', card: '#14160E', fg: '#FCF3D9', soft: '#E2DBC2', muted: '#A7A98F', accent: '#C1D056', onAccent: '#0A0B07', line: 'rgba(193,208,86,.22)',
+    display: "'Lilita One',sans-serif", dw: 400, tt: 'uppercase', ls: '.005em', label: "'Lilita One',sans-serif", ll: 'uppercase', lsz: '20px', body: "'Archivo',sans-serif",
+    gf: ['Lilita One', 'Archivo:wght@400;600'], vibe: 'lab', tile: '#14160E', logo: { src: 'assets/p/frankies-logos-logo-basico.webp' } },
+  'lyp-pizzeria': { bg: '#FDEBCA', card: '#F6DDB0', fg: '#5A200B', soft: '#732A10', muted: '#98431F', accent: '#E3772E', onAccent: '#FDEBCA', line: 'rgba(115,42,16,.2)',
+    display: "'Alfa Slab One',serif", dw: 400, tt: 'none', ls: '-.01em', label: "'Alfa Slab One',serif", ll: 'none', lsz: '18px', body: "'Nunito',sans-serif",
+    gf: ['Alfa Slab One', 'Nunito:wght@400;700'], vibe: 'horno', tile: '#FDEBCA', logo: { src: 'assets/p/lyp-logo-nuevo-logo.webp' } },
+  'flow-kicks': { bg: '#18181B', card: '#222226', fg: '#F8F8F9', soft: '#DADADE', muted: '#BBBBC2', accent: '#DE4600', onAccent: '#F8F8F9', line: 'rgba(187,187,194,.18)',
+    display: "'Unbounded',sans-serif", dw: 900, tt: 'uppercase', ls: '-.02em', label: "'DM Mono',monospace", ll: 'uppercase', lsz: '14px', body: "'Archivo',sans-serif",
+    gf: ['Unbounded:wght@800;900', 'DM Mono:wght@500', 'Archivo:wght@400;600'], vibe: 'calle', tile: '#18181B', logo: { text: 'FLOW<br>KICKS<i>.</i>' } },
+  'virtual-race': { bg: '#05070B', card: '#0B1420', fg: '#F2F7FA', soft: '#D5E2EA', muted: '#8FA3B5', accent: '#00D9FF', onAccent: '#05070B', line: 'rgba(0,217,255,.2)',
+    display: "'Space Grotesk',sans-serif", dw: 700, tt: 'uppercase', ls: '-.02em', label: "'Rajdhani',sans-serif", ll: 'uppercase', lsz: '17px', body: "'Inter',sans-serif",
+    gf: ['Space Grotesk:wght@700', 'Rajdhani:wght@600;700'], vibe: 'neon', tile: '#05070B', logo: { src: 'assets/p/logo-virtual-race.svg' } },
+  'fade-gods': { bg: '#0F0F10', card: '#1E1E20', fg: '#EFE9DD', soft: '#D9D3C7', muted: '#8A8680', accent: '#B3321F', onAccent: '#EFE9DD', line: 'rgba(239,233,221,.14)',
+    display: "'Anton',sans-serif", dw: 400, tt: 'uppercase', ls: '0', label: "'Space Mono',monospace", ll: 'uppercase', lsz: '14px', body: "'Inter',sans-serif",
+    gf: ['Anton', 'Space Mono:wght@400;700'], vibe: 'concreto', tile: '#0F0F10', logo: { src: 'assets/p/fade-logo-sin-fondo.webp' } },
+};
+const themeFontsLoaded = new Set();
+function loadThemeFonts(t) {
+  (t?.gf || []).forEach((g) => {
+    if (themeFontsLoaded.has(g)) return; themeFontsLoaded.add(g);
+    const l = document.createElement('link'); l.rel = 'stylesheet';
+    l.href = `https://fonts.googleapis.com/css2?family=${g.replace(/ /g, '+')}&display=swap`;
+    document.head.appendChild(l);
+  });
+}
+const logoHTML = (p, cls) => { const t = THEMES[p.slug]; if (!t) return '';
+  const inner = t.logo.text ? `<b class="lg-text">${t.logo.text}</b>` : `<img src="${t.logo.src}" alt="Logo de ${esc(p.name)}" loading="lazy" decoding="async">`;
+  return `<span class="${cls}" style="--tile:${t.tile};--acc:${t.accent};--tfg:${t.fg};--tdisp:${t.display}">${inner}</span>`; };
+function applyTheme(slug) {
+  const t = THEMES[slug];
+  if (!t) { caseEl.removeAttribute('data-vibe'); caseEl.removeAttribute('style'); return; }
+  loadThemeFonts(t);
+  const v = { bg: t.bg, card: t.card, fg: t.fg, soft: t.soft, muted: t.muted, acc: t.accent, onacc: t.onAccent, line: t.line, disp: t.display, dw: t.dw, tt: t.tt, dls: t.ls, label: t.label, ll: t.ll, lsz: t.lsz, body: t.body };
+  caseEl.setAttribute('style', Object.entries(v).map(([k, x]) => `--t-${k}:${x}`).join(';'));
+  caseEl.dataset.vibe = t.vibe;
+}
 const skeleton = '<div class="c-skel" aria-busy="true" aria-label="Cargando proyecto"><span class="bone t"></span><span class="bone s"></span><span class="bone m"></span><span class="bone h"></span><span class="bone p" style="width:58%"></span><span class="bone p" style="width:44%"></span></div>';
 function caseHTML(p) {
   zl = [];
@@ -262,7 +307,7 @@ function caseHTML(p) {
   const next = nextOf(p);
   const sw = (p.palette || []).map(([n, h]) => `<div class="sw"><i style="background:${esc(h)}"></i><b>${esc(n)}</b><small>${esc(h)}</small></div>`).join('');
   const fonts = (p.fonts || []).map(([n, role, g]) => `<div class="font"><b style="font-family:'${esc(g || 'Inter')}',Inter,sans-serif">${esc(n)}</b><span>${esc(role)}</span></div>`).join('');
-  const head = `<header class="c-head"><h1 id="caseName">${esc(p.name)}</h1><p class="c-sub">${esc(p.desc)}</p></header>
+  const head = `<header class="c-head"><div class="c-name">${logoHTML(p, 'c-logo')}<h1 id="caseName">${esc(p.name)}</h1></div><p class="c-sub">${esc(p.desc)}</p></header>
     <dl class="c-meta"><div><dt>Categoría</dt><dd>${esc(cats(p, 5))}</dd></div><div><dt>Servicios</dt><dd>${p.services.map(esc).join(', ')}</dd></div><div><dt>Año</dt><dd>${esc(p.year)}</dd></div><div><dt>Estado</dt><dd>${STATUS[p.status]}</dd></div></dl>${p.url ? `<p class="c-url"><a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener">Ver la web<i></i></a></p>` : ''}`;
   const end = `<div class="c-end">${p.close ? `<p class="c-close">${esc(p.close)}</p>` : ''}<p class="c-sign">MUN STUDIO®. Ideas que toman forma.</p>
 
@@ -297,6 +342,7 @@ async function openCase(slug) {
   caseBody.innerHTML = skeleton;
   caseScroll.scrollTop = 0;
   loadFonts(p);
+  applyTheme(slug);
   const ready = Promise.resolve();
   await Promise.all([ready, wait(reduce ? 0 : first ? 850 : 300)]);
   if (openSlug !== slug) return;

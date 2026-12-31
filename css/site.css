@@ -531,3 +531,18 @@ p{margin:0}
 .bk-front{background:#FF5A36;border-radius:0 3px 3px 0;box-shadow:inset 6px 0 8px -4px rgba(0,0,0,.35)}
 .bk-back{background:#F7F3EA;border-radius:3px 0 0 3px;transform:rotateY(180deg);box-shadow:inset -10px 0 14px -10px rgba(0,0,0,.3)}
 .art .book[data-fx]{transform-box:border-box}
+
+/* ---------- Botón "Ver proyectos" con luz LED ---------- */
+@property --led-a{syntax:"<angle>";inherits:false;initial-value:0deg}
+.led-wrap{display:flex;justify-content:center;margin:clamp(40px,6vw,80px) 0 clamp(50px,7vw,96px)}
+.led{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:14px;height:72px;padding:0 44px 0 36px;border-radius:99px;color:#fff;font-weight:800;font-size:clamp(18px,1.6vw,21px);letter-spacing:-.01em;
+  background:#0A0A0A;box-shadow:0 0 0 1px rgba(210,253,0,.35),0 0 22px rgba(210,253,0,.45),0 0 70px rgba(210,253,0,.22);animation:ledPulse 2.4s ease-in-out infinite;transition:transform .4s var(--ease),color .3s}
+.led::before{content:"";position:absolute;inset:-2px;border-radius:inherit;z-index:-2;background:conic-gradient(from var(--led-a),rgba(210,253,0,.15) 0deg,rgba(210,253,0,.15) 200deg,#D2FD00 280deg,#fff 310deg,#D2FD00 335deg,rgba(210,253,0,.15) 360deg);animation:ledSpin 2.8s linear infinite}
+.led::after{content:"";position:absolute;inset:2px;border-radius:inherit;z-index:-1;background:radial-gradient(120% 140% at 50% 0%,#1a1d0a,#0A0A0A 60%)}
+.led i{width:11px;height:11px;border-radius:50%;background:#D2FD00;box-shadow:0 0 10px 3px rgba(210,253,0,.8)}
+.led span{text-shadow:0 0 14px rgba(210,253,0,.55)}
+.led:hover{transform:translateY(-2px) scale(1.03);color:#D2FD00}
+@keyframes ledSpin{to{--led-a:360deg}}
+@keyframes ledPulse{0%,100%{box-shadow:0 0 0 1px rgba(210,253,0,.35),0 0 18px rgba(210,253,0,.38),0 0 56px rgba(210,253,0,.18)}50%{box-shadow:0 0 0 1px rgba(210,253,0,.6),0 0 30px rgba(210,253,0,.6),0 0 90px rgba(210,253,0,.32)}}
+@media (prefers-reduced-motion:reduce){.led,.led::before{animation:none}}
+html,body{overflow-x:clip}

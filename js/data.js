@@ -59,7 +59,7 @@ window.MUN_DATA = {
    "layout": "xl",
    "services": [
     "Identidad visual",
-    "Brandbook",
+    "Manual de marca",
     "Historias para Instagram",
     "Video publicitario"
    ],
@@ -135,7 +135,7 @@ window.MUN_DATA = {
      "src": "assets/p/brillina-2-brandbook-brandbook-brillina.webp",
      "w": 1000,
      "h": 1500,
-     "alt": "Brandbook de Brillina: logos, paleta, tipografías y estilo fotográfico"
+     "alt": "Manual de marca de Brillina: logos, paleta, tipografías y estilo fotográfico"
     }
    ],
    "gallery": [
@@ -217,7 +217,7 @@ window.MUN_DATA = {
     "Promociones"
    ],
    "desc": "Lomos y hamburguesas con actitud. Identidad, mascota y un sistema de redes listo para salir a la calle.",
-   "challenge": "Una marca de lomos y hamburguesas necesitaba una identidad con carácter y un sistema de comunicación capaz de sostener feed, historias, promos y menú sin perder coherencia.",
+   "challenge": "Una marca de lomos y hamburguesas necesitaba una identidad con carácter y un sistema de comunicación capaz de sostener publicaciones, historias, promos y menú sin perder coherencia.",
    "concept": "Azul noche y rojo intenso, títulos condensados y una mascota con personalidad propia. Exploramos cuatro caminos de personaje antes de elegir el definitivo.",
    "palette": [
     [
@@ -322,35 +322,35 @@ window.MUN_DATA = {
      "src": "assets/p/cyo-redes-feed-instagram-3.webp",
      "w": 1080,
      "h": 1350,
-     "alt": "Publicación del feed de CyO Lomos 3"
+     "alt": "Publicación del publicaciones de CyO Lomos 3"
     },
     {
      "t": "img",
      "src": "assets/p/cyo-redes-feed-instagram-4.webp",
      "w": 1080,
      "h": 1350,
-     "alt": "Publicación del feed de CyO Lomos 4"
+     "alt": "Publicación del publicaciones de CyO Lomos 4"
     },
     {
      "t": "img",
      "src": "assets/p/cyo-redes-feed-instagram-6.webp",
      "w": 1080,
      "h": 1350,
-     "alt": "Publicación del feed de CyO Lomos 6"
+     "alt": "Publicación del publicaciones de CyO Lomos 6"
     },
     {
      "t": "img",
      "src": "assets/p/cyo-redes-feed-instagram-7.webp",
      "w": 1080,
      "h": 1350,
-     "alt": "Publicación del feed de CyO Lomos 7"
+     "alt": "Publicación del publicaciones de CyO Lomos 7"
     },
     {
      "t": "img",
      "src": "assets/p/cyo-redes-feed-instagram-8.webp",
      "w": 1080,
      "h": 1350,
-     "alt": "Publicación del feed de CyO Lomos 8"
+     "alt": "Publicación del publicaciones de CyO Lomos 8"
     },
     {
      "t": "img",
@@ -425,12 +425,12 @@ window.MUN_DATA = {
    "services": [
     "Identidad visual",
     "Logo y variantes",
-    "Packaging",
-    "Stickers",
+    "Envases",
+    "Calcos",
     "Merchandising"
    ],
    "desc": "Dulces, salsas y encurtidos con espíritu de laboratorio: un Frankenstein que mezcla sabores hasta dar con algo nuevo.",
-   "challenge": "La marca buscaba una identidad con personalidad, creativa y reconocible, capaz de vivir en packaging, stickers y objetos.",
+   "challenge": "La marca buscaba una identidad con personalidad, creativa y reconocible, capaz de vivir en envases, calcos y objetos.",
    "concept": "El laboratorio de Frankenstein como metáfora: combinar ingredientes, probar y crear. Un personaje expresivo, tipografía con carácter y naranja con negro como base.",
    "palette": [
     [
@@ -496,7 +496,7 @@ window.MUN_DATA = {
      "src": "assets/p/frankies-muckups.webp",
      "w": 1500,
      "h": 1000,
-     "alt": "Mockups de Frankie's Factory: gorra, delantal, tabla y recetario"
+     "alt": "Aplicaciones de Frankie's Factory: gorra, delantal, tabla y recetario"
     },
     {
      "t": "img",
@@ -517,7 +517,7 @@ window.MUN_DATA = {
      "src": "assets/p/frankies-stickers-gracias-por-tu-compra.webp",
      "w": 1290,
      "h": 1219,
-     "alt": "Sticker: ¡Gracias por tu compra!",
+     "alt": "Calco: ¡Gracias por tu compra!",
      "pad": 1
     },
     {
@@ -525,11 +525,11 @@ window.MUN_DATA = {
      "src": "assets/p/frankies-stickers-tu-pedido-esta-en-camino.webp",
      "w": 1230,
      "h": 1278,
-     "alt": "Sticker: Tu pedido está en camino",
+     "alt": "Calco: Tu pedido está en camino",
      "pad": 1
     }
    ],
-   "result": "Isotipo, logotipo y variantes, stickers para cada momento del pedido y aplicaciones en packaging y objetos de marca.",
+   "result": "Isotipo, logotipo y variantes, calcos para cada momento del pedido y aplicaciones en envases y objetos de marca.",
    "close": "Un monstruo de marca, en el mejor sentido.",
    "published": true
   },
@@ -553,12 +553,12 @@ window.MUN_DATA = {
     "Mascota Don Pepperoni",
     "Carta y menú",
     "Promociones",
-    "Stickers",
+    "Calcos",
     "Video"
    ],
    "desc": "Pizzería familiar en Perdriel, Luján de Cuyo. Pizzas a la piedra con un anfitrión inconfundible: Don Pepperoni.",
    "challenge": "Un emprendimiento familiar que necesitaba ordenar su marca y comunicar una oferta que crece: prelistas a la piedra, pizzas de 60 cm, promos y productos por encargo.",
-   "concept": "Don Pepperoni, la porción chef con bigote, es la cara de la marca. Aparece en la carta, las promos, los stickers y los videos, con una paleta cálida de horno de barro.",
+   "concept": "Don Pepperoni, la porción chef con bigote, es la cara de la marca. Aparece en la carta, las promos, los calcos y los videos, con una paleta cálida de horno de barro.",
    "palette": [
     [
      "Marrón horno",
@@ -670,7 +670,7 @@ window.MUN_DATA = {
      "alt": "Historia: pollo relleno para las fiestas"
     }
    ],
-   "result": "Logo, mascota con expresiones, carta, promos, historias, stickers y video: una marca de barrio con identidad propia.",
+   "result": "Logo, mascota con expresiones, carta, promos, historias, calcos y video: una marca de barrio con identidad propia.",
    "close": "Hecha a la piedra, con la marca bien horneada.",
    "published": true
   },
@@ -905,11 +905,11 @@ window.MUN_DATA = {
    "layout": "w",
    "services": [
     "Propuesta de redes",
-    "Feed",
+    "Publicaciones",
     "Historias destacadas",
     "Video de lanzamiento"
    ],
-   "desc": "A new visual era: una propuesta para llevar la barbería a una identidad editorial en redes, a la altura de su oficio.",
+   "desc": "Una nueva era visual: una propuesta para llevar la barbería a una identidad editorial en redes, a la altura de su oficio.",
    "challenge": "Fade Gods tiene oficio y trayectoria desde 2016, pero sus redes no lo mostraban. La propuesta: ordenar el perfil y darle una voz visual propia.",
    "concept": "Diseño editorial en negro, rojo y crema; tipografía condensada y frases con actitud. \"No es un corte. Es una firma.\"",
    "palette": [
@@ -933,7 +933,7 @@ window.MUN_DATA = {
     "src": "assets/p/fade-post-01-nueva-era.webp",
     "w": 1080,
     "h": 1350,
-    "alt": "Publicación de Fade Gods: A new visual era"
+    "alt": "Publicación de Fade Gods: Una nueva era"
    },
    "logos": [
     {
@@ -951,7 +951,7 @@ window.MUN_DATA = {
      "src": "assets/p/fade-mockup-perfil.webp",
      "w": 552,
      "h": 1500,
-     "alt": "Mockup del perfil de Instagram propuesto para Fade Gods"
+     "alt": "Vista del perfil de Instagram propuesto para Fade Gods"
     }
    ],
    "gallery": [
@@ -1013,7 +1013,7 @@ window.MUN_DATA = {
      "alt": "Portada de destacada: Turnos"
     }
    ],
-   "result": "Feed, portadas de destacadas, mockup de perfil y video de lanzamiento, presentados como propuesta.",
+   "result": "Publicaciones, portadas de destacadas, vista del perfil y video de lanzamiento, presentados como propuesta.",
    "close": "Un oficio que ahora también se ve.",
    "published": true
   },

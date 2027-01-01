@@ -741,3 +741,48 @@ html,body{overflow-x:clip}
   .mb-close{padding:11px 16px}
 }
 @media (prefers-reduced-motion:reduce){.mb,.mb-cover,.mb-stage{transition:none}.mb-slot{animation:none!important}}
+
+/* ---------- Cinta de servicios (reemplaza las pastillas 3D) ---------- */
+.mq{position:relative;height:auto!important;margin:clamp(34px,4.5vw,70px) calc(var(--pad) * -1) 0;padding:6px 0 clamp(30px,4vw,60px);display:flex;flex-direction:column;gap:clamp(6px,.8vw,12px);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.mq-row{overflow:hidden;padding:8px 0 14px}
+.mq-track{display:flex;width:max-content;animation:mq var(--dur,50s) linear infinite}
+.mq-row.rev .mq-track{animation-direction:reverse}
+.mq-set{display:flex;gap:clamp(10px,1.2vw,18px);padding-right:clamp(10px,1.2vw,18px)}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mq-row:hover .mq-track,.mq.off .mq-track{animation-play-state:paused}
+.mq-chip{flex:0 0 auto;height:clamp(54px,6vw,90px);padding:0 1.05em;border-radius:99px;background:var(--w);color:var(--k);border:2px solid var(--k);display:flex;align-items:center;white-space:nowrap;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:clamp(26px,2.9vw,44px);letter-spacing:-.01em;cursor:pointer;user-select:none;box-shadow:0 6px 0 var(--k);transition:background .25s,color .25s,transform .35s var(--ease),box-shadow .35s var(--ease)}
+.mq-chip.dk{background:#3a3a3a;color:var(--l);border-color:var(--k)}
+.mq-chip:hover,.mq-chip.hi{background:var(--k);color:var(--l);transform:translateY(-4px);box-shadow:0 10px 0 var(--k)}
+@media (max-width:700px){.mq-chip{height:50px;font-size:24px;box-shadow:0 4px 0 var(--k)}}
+@media (prefers-reduced-motion:reduce){.mq-track{animation:none}.mq-row{overflow-x:auto}}
+
+/* ---------- Textos de la portada en celular: debajo del personaje ---------- */
+.hx-info{display:none}
+@media (max-width:899px){
+  .hx-info{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:22px var(--pad) 30px;background:var(--c);border-top:1px solid rgba(10,10,10,.1);position:relative;z-index:3}
+  .hx-info p{margin:0;font-size:14px;line-height:1.45}
+  .hx-info-l{font-weight:700;color:var(--k)}
+  .hx-info-l i{display:block;width:32px;height:2px;background:var(--k);margin-bottom:12px}
+  .hx-info-r{color:#555;padding-top:14px}
+}
+@media (max-width:360px){.hx-info{grid-template-columns:1fr;gap:10px}.hx-info-r{padding-top:0}}
+/* título antes de los 6 pasos */
+.srv-intro{font-size:clamp(40px,6.4vw,110px);margin:clamp(70px,9vw,140px) 0 clamp(36px,4.5vw,70px)}
+.srv-intro .it{display:block}
+
+/* ---------- "Creatividad con propósito" a pantalla completa con cintas de fondo ---------- */
+.services{padding-top:0}
+.srv-hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:clamp(110px,12vw,170px) 0 clamp(40px,5vw,70px);isolation:isolate}
+.srv-hero .sec-head,.srv-hero .led-wrap{position:relative;z-index:1}
+.srv-hero .led-wrap{margin-bottom:0}
+.srv-bg{position:absolute;z-index:0;top:0;bottom:0;left:calc(var(--pad) * -1);right:calc(var(--pad) * -1);overflow:hidden;display:flex;flex-direction:column;justify-content:space-around;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent)}
+.sb-row{transform:rotate(-7deg) scale(1.15);white-space:nowrap}
+.sb-track{display:flex;width:max-content;animation:mq var(--d,80s) linear infinite}
+.sb-row.rev .sb-track{animation-direction:reverse}
+.srv-bg.off .sb-track{animation-play-state:paused}
+.sb-set{display:flex;align-items:center}
+.sb-set span{font-weight:900;font-size:clamp(54px,7.5vw,128px);letter-spacing:-.05em;line-height:1;color:rgba(255,255,255,.028);padding:0 .25em}
+.sb-row.ol .sb-set span{color:transparent;-webkit-text-stroke:1px rgba(210,253,0,.07)}
+.sb-set i{width:.35em;height:.35em;font-size:clamp(54px,7.5vw,128px);border-radius:50%;background:rgba(210,253,0,.05);flex:0 0 auto}
+@media (max-width:700px){.srv-hero{min-height:92svh}.sb-set span,.sb-set i{font-size:48px}}
+@media (prefers-reduced-motion:reduce){.sb-track{animation:none}}

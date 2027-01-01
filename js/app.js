@@ -536,96 +536,31 @@ function skeletons() {
 }
 
 /* ---------- Píldoras de servicios: caen y se apilan, y se pueden arrastrar ---------- */
+/* cintas de fondo con "MUN STUDIO®" detrás de "Creatividad con propósito" */
+function srvBg() {
+  const bg = $('.srv-bg'); if (!bg) return;
+  const word = '<span>MUN STUDIO®</span><i></i>';
+  const row = (k) => `<div class="sb-row${k % 2 ? ' rev' : ''}${k % 3 === 1 ? ' ol' : ''}" style="--d:${70 + k * 9}s"><div class="sb-track"><div class="sb-set">${word.repeat(8)}</div><div class="sb-set">${word.repeat(8)}</div></div></div>`;
+  bg.innerHTML = Array.from({ length: 7 }, (_, k) => row(k)).join('');
+  if ('IntersectionObserver' in window) new IntersectionObserver((es) => es.forEach((e) => bg.classList.toggle('off', !e.isIntersecting))).observe(bg);
+}
+
 function pile() {
+  // cinta de servicios: tres filas que pasan despacio, cada una hacia un lado (solo CSS, liviana en el celular)
   const box = $('#pile'); if (!box) return;
   const ITEMS = ['Branding', 'Logos', 'Identidad visual', 'Manual de marca', 'Diseño gráfico', 'Redes sociales', 'Carruseles', 'Historias', 'Reels', 'Audiovisual', 'Fotografía', 'Dirección de arte', 'Landing pages'];
-  box.innerHTML = ITEMS.map((t) => `<span class="chip" role="listitem">${esc(t)}</span>`).join('');
-  const chips = $$('.chip', box);
-  let rnd = 7; const R = () => ((rnd = (rnd * 9301 + 49297) % 233280) / 233280);
-  let layout = [], dropped = false;
-  const place = () => {
-    rnd = 7;
-    const W = box.clientWidth, H = box.clientHeight, small = W < 700;
-    const ch = small ? 48 : Math.round(Math.min(92, Math.max(64, W / 17)));
-    const maxRow = small ? W - 16 : W * 0.66;
-    box.style.setProperty('--ch', ch + 'px'); box.style.setProperty('--cf', Math.round(ch * 0.46) + 'px');
-    const ws = chips.map((c) => c.offsetWidth);
-    const order = small ? ITEMS.map((_, i) => i) : [0, 4, 9, 2, 12, 5, 11, 1, 7, 3, 6, 10, 8];
-    layout = []; let row = 0, x = 0, rowItems = [];
-    const pad = small ? 8 : 24, gap = small ? 2 : -18;
-    const flush = () => {
-      const used = rowItems.reduce((s, it) => s + it.w, 0) + gap * (rowItems.length - 1);
-      let cx = Math.max(pad, (W - used) / 2 + (R() - .5) * W * (small ? 0.04 : 0.22));
-      rowItems.forEach((it) => {
-        const rot = row === 0 ? (R() - .5) * 10 : (R() - .5) * (small ? 22 : 34);
-        const y = H - ch - row * ch * (small ? 0.86 : 0.8) - (row ? R() * ch * 0.18 : 0);
-        layout[it.i] = { x: Math.min(cx, W - it.w - 4), y, rot };
-        cx += it.w + gap;
-      });
-      rowItems = []; x = 0; row++;
-    };
-    order.forEach((i) => {
-      const w = ws[i];
-      if (x + w > maxRow && rowItems.length) flush();
-      rowItems.push({ i, w }); x += w + gap;
-    });
-    if (rowItems.length) flush();
-    chips.forEach((c, i) => { if (!c.dataset.moved) c.style.transform = `translate(${layout[i].x}px,${layout[i].y}px) rotate(${layout[i].rot}deg)`; });
-  };
-  const drop = () => {
-    if (dropped) return; dropped = true;
-    const order = chips.map((c, i) => i).sort((a, b) => layout[b].y - layout[a].y);
-    order.forEach((i, k) => {
-      const c = chips[i], L = layout[i];
-      c.classList.add('on');
-      if (reduce) return;
-      const from = `translate(${L.x + (R() - .5) * 120}px,${-box.clientHeight - 200}px) rotate(${L.rot + (R() - .5) * 120}deg)`;
-      const to = `translate(${L.x}px,${L.y}px) rotate(${L.rot}deg)`;
-      const up = `translate(${L.x}px,${L.y - 22}px) rotate(${L.rot * 0.7}deg)`;
-      c.animate([{ transform: from, easing: 'cubic-bezier(.5,0,.9,.5)' }, { transform: to, offset: .62, easing: 'cubic-bezier(.2,.7,.3,1)' }, { transform: up, offset: .8, easing: 'cubic-bezier(.6,0,.8,.4)' }, { transform: to }], { duration: 1100, delay: k * 85, fill: 'backwards' });
-    });
-  };
-  // arrastrar
-  chips.forEach((c) => {
-    c.addEventListener('pointerdown', (e) => {
-      const m = c.style.transform.match(/translate\(([-\d.]+)px,\s*([-\d.]+)px\)\s*rotate\(([-\d.]+)deg\)/); if (!m) return;
-      let sx = e.clientX, sy = e.clientY, ox = +m[1], oy = +m[2], rot = +m[3];
-      c.setPointerCapture(e.pointerId); c.classList.add('drag');
-      const mv = (ev) => { ox += ev.clientX - sx; oy += ev.clientY - sy; sx = ev.clientX; sy = ev.clientY; c.style.transform = `translate(${ox}px,${oy}px) rotate(${rot + (ev.movementX || 0) * 0.6}deg)`; };
-      const up = () => {
-        c.classList.remove('drag'); c.dataset.moved = 1;
-        const H = box.clientHeight, W = box.clientWidth;
-        oy = Math.min(Math.max(oy, 0), H - c.offsetHeight); ox = Math.min(Math.max(ox, -20), W - c.offsetWidth + 20);
-        c.animate([{ transform: c.style.transform }, { transform: `translate(${ox}px,${oy}px) rotate(${rot}deg)` }], { duration: 500, easing: 'cubic-bezier(.34,1.56,.64,1)' });
-        c.style.transform = `translate(${ox}px,${oy}px) rotate(${rot}deg)`;
-        c.removeEventListener('pointermove', mv); c.removeEventListener('pointerup', up); c.removeEventListener('pointercancel', up);
-      };
-      c.addEventListener('pointermove', mv); c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
-    });
-  });
-  // esqueleto de píldoras antes de la caída
-  const sk = document.createElement('div'); sk.className = 'skx'; sk.setAttribute('aria-hidden', 'true'); box.append(sk);
-  const skel = () => { sk.innerHTML = chips.map((c, i) => `<b style="left:${layout[i].x}px;top:${layout[i].y}px;width:${c.offsetWidth}px;height:${c.offsetHeight}px;transform:rotate(${layout[i].rot}deg)"></b>`).join(''); };
-  document.fonts.ready.then(() => { place(); skel(); });
-  // versión 3D con física (se carga sola cuando la banda se acerca); si no hay WebGL queda la versión plana
-  const gl = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
-  let p3 = null, want = false;
-  const go = () => { want = true; sk.style.opacity = 0; if (p3) p3.drop(); else if (!gl || reduce) drop(); };
-  if (gl && !reduce) {
-    new IntersectionObserver((es, ob) => es.forEach((e) => {
-      if (!e.isIntersecting) return; ob.disconnect();
-      const s2 = document.createElement('script'); s2.src = 'js/pile3d.js';
-      s2.onload = () => { try { p3 = window.MUNPile3D(box, ITEMS, { onReady: () => { box.classList.add('is3d'); if (want) p3.drop(); } }); } catch (err) { p3 = null; drop(); } };
-      s2.onerror = () => drop();
-      document.head.append(s2);
-    }), { rootMargin: '600px 0px' }).observe(box);
-  }
-  new IntersectionObserver((es, ob) => es.forEach((e) => {
-    if (!e.isIntersecting) return; ob.disconnect();
-    setTimeout(go, reduce ? 0 : 450);
-  }), { threshold: 0.35 }).observe(box);
-  let rw2 = box.clientWidth;
-  addEventListener('resize', () => { if (Math.abs(box.clientWidth - rw2) < 30) return; rw2 = box.clientWidth; chips.forEach((c) => delete c.dataset.moved); place(); skel(); });
+  const rows = [[0, 1, 8, 10, 4], [6, 3, 7, 11], [2, 12, 5, 9]];
+  const DARK = new Set([1, 6, 9, 11]);
+  const chip = (i, hid) => `<span class="mq-chip${DARK.has(i) ? ' dk' : ''}"${hid ? ' aria-hidden="true"' : ' role="listitem"'}>${esc(ITEMS[i])}</span>`;
+  box.className = 'mq'; box.removeAttribute('role');
+  box.innerHTML = rows.map((r, k) => {
+    const set = (hid) => `<div class="mq-set"${hid ? ' aria-hidden="true"' : ' role="list"'}>${[...r, ...r].map((i) => chip(i, hid)).join('')}</div>`;
+    return `<div class="mq-row${k % 2 ? ' rev' : ''}" style="--dur:${[46, 54, 50][k]}s"><div class="mq-track">${set(false)}${set(true)}</div></div>`;
+  }).join('');
+  // tocar una pastilla la resalta
+  box.addEventListener('click', (e) => { const c = e.target.closest('.mq-chip'); if (c) c.classList.toggle('hi'); });
+  // pausar cuando la banda no está en pantalla (ahorra batería)
+  if ('IntersectionObserver' in window) new IntersectionObserver((es) => es.forEach((e) => box.classList.toggle('off', !e.isIntersecting))).observe(box);
 }
 
 /* ---------- Portada: el personaje queda delante, pero apenas roza la palabra FORMA ---------- */
@@ -678,6 +613,7 @@ renderServices();
 if (window.MUNArts) window.MUNArts($('#srv'));
 fitHero();
 pile();
+srvBg();
 skeletons();
 renderContact();
 bindMedia();

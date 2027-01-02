@@ -786,3 +786,50 @@ html,body{overflow-x:clip}
 .sb-set i{width:.35em;height:.35em;font-size:clamp(54px,7.5vw,128px);border-radius:50%;background:rgba(210,253,0,.05);flex:0 0 auto}
 @media (max-width:700px){.srv-hero{min-height:92svh}.sb-set span,.sb-set i{font-size:48px}}
 @media (prefers-reduced-motion:reduce){.sb-track{animation:none}}
+
+/* ---------- Servicios e inversión ---------- */
+.pricing{background:var(--c);color:var(--k);padding:clamp(110px,13vw,200px) var(--pad) clamp(90px,10vw,150px)}
+.pr-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gut);align-items:end;margin-bottom:clamp(50px,7vw,110px)}
+.pr-head .sec-title{grid-column:1/9;margin:0}
+.pr-intro{grid-column:9/13;margin:0;font-size:clamp(16px,1.2vw,19px);line-height:1.55;color:#3c3c3c;max-width:42ch}
+.pr-rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--k)}
+.pr-row{position:relative;display:grid;grid-template-columns:minmax(120px,2fr) 6fr 3fr;gap:var(--gut);padding:clamp(34px,4vw,60px) 0;border-bottom:1px solid rgba(10,10,10,.18)}
+.pr-row::before{content:"";position:absolute;left:0;top:-1px;height:3px;width:0;background:var(--l);transition:width .9s var(--ease)}
+.pr-row:hover::before{width:100%}
+.pr-n{font-family:"Inter Display",Inter,sans-serif;font-weight:900;font-size:clamp(64px,8vw,136px);line-height:.8;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px var(--k);transition:color .5s var(--ease)}
+.pr-row:hover .pr-n{color:var(--k)}
+.pr-name{margin:0 0 14px;font-family:"Inter Display",Inter,sans-serif;font-weight:900;font-size:clamp(30px,3.1vw,52px);line-height:.95;letter-spacing:-.04em;text-transform:uppercase}
+.pr-desc{margin:0;font-size:clamp(16px,1.2vw,19px);line-height:1.55;color:#3c3c3c;max-width:52ch}
+.pr-pre{margin:22px 0 -8px;font-size:14px;font-weight:600;color:var(--k)}
+.pr-list{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 28px}
+.pr-list li{position:relative;padding-left:20px;font-size:15px;line-height:1.4;color:var(--k)}
+.pr-list li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:50%;background:var(--l);box-shadow:0 0 0 1px rgba(10,10,10,.25)}
+.pr-note{margin:22px 0 0;padding-left:14px;border-left:2px solid var(--l);font-size:13.5px;line-height:1.5;color:#555;max-width:60ch}
+.pr-side{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:26px}
+.pr-price{margin:0;font-family:"Inter Display",Inter,sans-serif;font-weight:900;font-size:clamp(54px,5.6vw,96px);line-height:.85;letter-spacing:-.05em;white-space:nowrap}
+.pr-price small{font-family:Inter,sans-serif;font-weight:700;font-size:.26em;letter-spacing:.06em;vertical-align:.95em;margin-right:.15em}
+.pr-btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 24px;border-radius:99px;background:var(--k);color:var(--w);font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:background .3s,color .3s,transform .3s var(--ease)}
+.pr-btn i{width:9px;height:9px;border-radius:50%;background:var(--l);transition:transform .4s var(--ease)}
+.pr-btn:hover{background:var(--l);color:var(--k);transform:translateY(-2px)}
+.pr-btn:hover i{background:var(--k);transform:scale(1.4)}
+.pr-btn:focus-visible{outline:2px solid var(--k);outline-offset:4px}
+.pr-info{margin-top:clamp(50px,6vw,90px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gut)}
+.pr-info h3{grid-column:1/5;margin:0;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.pr-info ul{grid-column:5/13;margin:0;padding:0;list-style:none;columns:2 260px;column-gap:40px}
+.pr-info li{break-inside:avoid;margin:0 0 10px;padding-left:16px;position:relative;font-size:14px;line-height:1.5;color:#555}
+.pr-info li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:1px;background:#555}
+@media (max-width:1100px){.pr-row{grid-template-columns:90px 1fr;}.pr-side{grid-column:2;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}}
+@media (max-width:899px){
+  .pr-head .sec-title,.pr-intro{grid-column:1/-1}
+  .pr-info h3,.pr-info ul{grid-column:1/-1}
+}
+@media (max-width:640px){
+  .pr-row{grid-template-columns:auto 1fr;grid-template-areas:"n price" "main main" "btn btn";gap:18px 12px;align-items:end}
+  .pr-n{grid-area:n;font-size:60px}
+  .pr-side{display:contents}
+  .pr-price{grid-area:price;justify-self:end;font-size:54px}
+  .pr-main{grid-area:main}
+  .pr-btn{grid-area:btn;justify-content:center;min-height:56px}
+  .pr-list{grid-template-columns:1fr}
+}
+@media (hover:none){.pr-n{color:var(--k)}}
